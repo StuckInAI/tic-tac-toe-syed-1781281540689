@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-x: #6366f1;
+  --color-o: #ec4899;
+  --color-board-bg: #1e1b4b;
+  --color-cell-bg: #312e81;
+  --color-cell-hover: #3730a3;
+  --color-win-cell: #4338ca;
+}
+
+body {
+  background-color: #0f0c29;
+  background-image: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  min-height: 100vh;
+}
