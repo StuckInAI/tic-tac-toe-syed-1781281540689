@@ -41,19 +41,17 @@ type ScoreCardProps = {
 };
 
 function ScoreCard({ label, score, color, isActive }: ScoreCardProps) {
+  const containerClass = clsx(
+    'flex-1 flex flex-col items-center py-3 px-2 rounded-xl transition-all duration-300',
+    color === 'x' && isActive && 'bg-indigo-800/80 ring-2 ring-x shadow-lg shadow-x/20',
+    color === 'x' && !isActive && 'bg-indigo-900/60 ring-1 ring-indigo-700',
+    color === 'o' && isActive && 'bg-pink-800/80 ring-2 ring-o shadow-lg shadow-o/20',
+    color === 'o' && !isActive && 'bg-indigo-900/60 ring-1 ring-indigo-700',
+    color === 'neutral' && 'bg-indigo-900/60 ring-1 ring-indigo-700'
+  );
+
   return (
-    <div
-      className={clsx(
-        'flex-1 flex flex-col items-center py-3 px-2 rounded-xl transition-all duration-300',
-        {
-          'bg-indigo-800/80 ring-2 ring-x shadow-lg shadow-x/20': color === 'x' && isActive,
-          'bg-indigo-900/60 ring-1 ring-indigo-700': color === 'x' && !isActive,
-          'bg-pink-800/80 ring-2 ring-o shadow-lg shadow-o/20': color === 'o' && isActive,
-          'bg-indigo-900/60 ring-1 ring-indigo-700': color === 'o' && !isActive,
-          'bg-indigo-900/60 ring-1 ring-indigo-700': color === 'neutral',
-        }
-      )}
-    >
+    <div className={containerClass}>
       <span
         className={clsx('text-xs font-semibold uppercase tracking-wider mb-1', {
           'text-x': color === 'x',
